@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Personagem" format=3 uid="uid://vnya7npa4i47"]
+
+[ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="2_g286u"]
+[ext_resource type="Script" uid="uid://c7ruaovp821nc" path="res://resources/Item.gd" id="3_g286u"]
+[ext_resource type="Script" uid="uid://bjyr1mewuttmk" path="res://resources/Personagem.gd" id="4_if228"]
+
+[resource]
+script = ExtResource("4_if228")
+nomeDisplay = "Guarda"
+max_hp = 18
+max_ap = 10
+iniciativa = 5
+forca = 80
+destreza = 50
+inteligencia = 50
+vontade = 40
+inventario = Array[ExtResource("3_g286u")]([null])
+metadata/_custom_type_script = "uid://bjyr1mewuttmk"

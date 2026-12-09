@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Habilidade" format=3 uid="uid://cduv2mmci7a1o"]
+
+[ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="1_olbnb"]
+
+[resource]
+script = ExtResource("1_olbnb")
+nome = "Ataque Normal"
+custo = null
+elemento = null
+alvo = 1
+efeito = null
+atributo_chave = null
+metadata/_custom_type_script = "uid://byf62u42ql1xt"
