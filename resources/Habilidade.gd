@@ -1,5 +1,7 @@
 class_name Habilidade extends Resource
 
+signal usou_habilidade(dono: AtorAbstrato)
+
 enum Alvo {
     SI,
     UM_ALIADO,
@@ -17,10 +19,6 @@ enum Alvo {
 @export var atributo_chave: AtorStats.Atributo
 
 
-func _tem_ap_suficiente(dono: AtorAbstrato) -> bool:
-    return dono.ap >= custo
-
-
 func _determinar_bonus(dono: AtorAbstrato) -> int:
     #checa se atributo existe no enum Atributo
     assert(
@@ -31,13 +29,13 @@ func _determinar_bonus(dono: AtorAbstrato) -> int:
 
     match (atributo_chave):
         AtorStats.Atributo.FOR:
-            return dono.estatisticas.forca / 10
+            return dono.stats.forca / 10
         AtorStats.Atributo.DES:
-            return dono.estatisticas.destreza / 10
+            return dono.stats.destreza / 10
         AtorStats.Atributo.INT:
-            return dono.estatisticas.inteligencia / 10
+            return dono.stats.inteligencia / 10
         AtorStats.Atributo.VON:
-            return dono.estatisticas.vontade / 10
+            return dono.stats.vontade / 10
         _:
             return -1000
 
@@ -47,12 +45,6 @@ func aplicar_efeito(dono: AtorAbstrato, alvos: Array[AtorAbstrato]) -> void:
     # ainda nao estou levando em consideracao habilidades com status effects e outros
 
     #CHECAR EXCESSOES. EX.: O ALVO ESTÁ CORRETO, ETC
-
-    #TODO: PRINTAR MENSAGEM DE QUE NAO TEM AP SUFICIENTE NA UI
-    if not _tem_ap_suficiente(dono):
-        print("%s não possui AP suficiente para usar %s." % [dono.nomeDisplay, nome])
-        return
-
     var efeito_local: Vector3i
     efeito_local.x = efeito.x
     efeito_local.y = efeito.y
@@ -62,3 +54,5 @@ func aplicar_efeito(dono: AtorAbstrato, alvos: Array[AtorAbstrato]) -> void:
 
     for esse_alvo in alvos:
         esse_alvo.aplicar_efeito_habilidade(self, rolagem_efeito["soma"])
+
+    usou_habilidade.emit(dono)
