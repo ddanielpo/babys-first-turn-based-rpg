@@ -1,4 +1,4 @@
-@abstract class_name AtorAbstrato extends CharacterBody2D
+@abstract class_name AtorAbstrato extends RefCounted
 
 signal hp_mudou
 signal ap_mudou
@@ -6,11 +6,12 @@ signal foi_alvo_ataque
 signal vulneravel
 signal resistente
 signal invulneravel
+signal usou_habilidade(habilidade: Habilidade)
 
 @export var stats: AtorStats
-@export var hp: int
-@export var ap: int
-
+#TEM QUE INICIALIZAR HP E AP QUANDO INSTANCIAR
+var hp: int = stats.max_hp
+var ap: int = stats.max_ap
 
 func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
     var vulnerabilidades: Array[RegrasSistema.Elemento] = self.stats.vulnerabilidades
@@ -20,17 +21,17 @@ func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
     foi_alvo_ataque.emit()
 
     #region CHECANDO VULNERABILIDADE, RESISTENCIA E INVULNERABILIDADE
-    if vulnerabilidades.find(elemento) != -1:
+    if elemento in stats.invulnerabilidades:
+        invulneravel.emit()
+        return
+
+    if elemento in stats.vulnerabilidades:
         dano *= 2
         vulneravel.emit()
 
-    elif resistencias.find(elemento):
+    elif elemento in stats.resistencias:
         dano /= 2
         resistente.emit()
-
-    elif invulnerabilidades.find(elemento):
-        invulneravel.emit()
-        return
     #endregion
 
     if hp - dano < 0:
@@ -52,7 +53,7 @@ func recuperar_vida(qnt: int):
     hp_mudou.emit()
 
 func perder_ap(qnt: int) -> void:
-    if ap + qnt < 0:
+    if ap - qnt < 0:
         ap = 0
 
     else:
@@ -88,8 +89,11 @@ func usar_habilidade(habilidade: Habilidade, alvos: Array[AtorAbstrato]) -> void
     if not _tem_ap_suficiente(habilidade.custo):
         print(
             "%s não possui AP suficiente para usar %s."
-            % [stats.nomeDisplay, habilidade.nome]
+            % [stats.nome_display, habilidade.nome]
         )
         return   
+
+    #isso vai disparar mesmo se o dono nao conseguir usar a habilidade
+    usou_habilidade.emit(habilidade)
 
     habilidade.aplicar_efeito(self, alvos)

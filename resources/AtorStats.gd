@@ -2,15 +2,15 @@
 class_name AtorStats extends Resource
 
 enum Atributo {
-    FOR,
-    DES,
-    INT,
-    VON,
+    FOR = 0,
+    DES = 1,
+    INT = 2,
+    VON = 3,
 }
 
 enum Tipo {
-    HUMANOIDE,
-    MORTO_VIVO,
+    HUMANOIDE = 0,
+    MORTO_VIVO = 1,
 }
 
 const HP_BASE: int = 10

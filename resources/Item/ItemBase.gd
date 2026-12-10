@@ -1,13 +1,13 @@
 @abstract class_name ItemBase extends Resource
 
 enum Tipo {
-    POCAO,
-    PERGAMINHO,
-    ARMA,
-    ARMADURA,
-    ACESSORIO,
-    CHAVE,
-    OUTRO,
+    POCAO = 0,
+    PERGAMINHO = 1,
+    ARMA = 2,
+    ARMADURA = 3,
+    ACESSORIO = 4,
+    CHAVE = 5,
+    OUTRO = 6,
 }
 
 @export var nome: String

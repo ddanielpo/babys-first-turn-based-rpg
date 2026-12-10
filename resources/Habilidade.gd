@@ -1,14 +1,12 @@
 class_name Habilidade extends Resource
 
-signal usou_habilidade(dono: AtorAbstrato)
-
 enum Alvo {
-    SI,
-    UM_ALIADO,
-    TODOS_ALIADOS,
-    SI_OU_ALIADO,
-    UM_INIMIGO,
-    TODOS_INIMIGOS,
+    SI = 0,
+    UM_ALIADO  = 1,
+    TODOS_ALIADOS = 2,
+    SI_OU_ALIADO = 3,
+    UM_INIMIGO = 4,
+    TODOS_INIMIGOS = 5,
 }
 
 @export var nome: String
@@ -20,12 +18,6 @@ enum Alvo {
 
 
 func _determinar_bonus(dono: AtorAbstrato) -> int:
-    #checa se atributo existe no enum Atributo
-    assert(
-        func():
-            return AtorStats.Atributo.values().find(atributo_chave) != -1,
-        "ERRO: %a" % get_stack(),
-    )
 
     match (atributo_chave):
         AtorStats.Atributo.FOR:
@@ -37,7 +29,8 @@ func _determinar_bonus(dono: AtorAbstrato) -> int:
         AtorStats.Atributo.VON:
             return dono.stats.vontade / 10
         _:
-            return -1000
+            push_error("atributo invalido: %s" %atributo_chave)
+            return 0
 
 
 func aplicar_efeito(dono: AtorAbstrato, alvos: Array[AtorAbstrato]) -> void:
@@ -56,5 +49,3 @@ func aplicar_efeito(dono: AtorAbstrato, alvos: Array[AtorAbstrato]) -> void:
 
     for esse_alvo in alvos:
         esse_alvo.aplicar_efeito_habilidade(self, rolagem_efeito["soma"])
-
-    usou_habilidade.emit(dono)
