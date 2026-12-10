@@ -52,6 +52,8 @@ func aplicar_efeito(dono: AtorAbstrato, alvos: Array[AtorAbstrato]) -> void:
 
     var rolagem_efeito: Dictionary = DiceRoller.roll_with_bonus(efeito_local)
 
+    dono.perder_ap(custo)
+
     for esse_alvo in alvos:
         esse_alvo.aplicar_efeito_habilidade(self, rolagem_efeito["soma"])
 

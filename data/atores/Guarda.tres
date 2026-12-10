@@ -1,18 +1,21 @@
-[gd_resource type="Resource" script_class="Personagem" format=3 uid="uid://vnya7npa4i47"]
+[gd_resource type="Resource" script_class="AtorStats" format=3 uid="uid://vnya7npa4i47"]
 
 [ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="2_g286u"]
-[ext_resource type="Script" uid="uid://c7ruaovp821nc" path="res://resources/Item.gd" id="3_g286u"]
-[ext_resource type="Script" uid="uid://bjyr1mewuttmk" path="res://resources/Personagem.gd" id="4_if228"]
+[ext_resource type="Resource" uid="uid://g3xfnim3v4l8" path="res://data/habilidades/cura_leve.tres" id="2_rbcdt"]
+[ext_resource type="Resource" uid="uid://cduv2mmci7a1o" path="res://data/habilidades/ataque_normal.tres" id="3_l2w78"]
+[ext_resource type="Script" uid="uid://dp05h8uahpdix" path="res://resources/Item/ItemBase.gd" id="4_skhpv"]
+[ext_resource type="Script" uid="uid://dwrwmdsa11irj" path="res://resources/AtorStats.gd" id="5_c48j3"]
 
 [resource]
-script = ExtResource("4_if228")
-nomeDisplay = "Guarda"
-max_hp = 18
-max_ap = 10
+script = ExtResource("5_c48j3")
+nome_display = "Guarda"
+eh_aliado = true
+max_hp = 16
+max_ap = 9
 iniciativa = 5
-forca = 80
+forca = 60
 destreza = 50
-inteligencia = 50
-vontade = 40
-inventario = Array[ExtResource("3_g286u")]([null])
-metadata/_custom_type_script = "uid://bjyr1mewuttmk"
+inteligencia = 40
+vontade = 50
+vulnerabilidades = Array[int]([6])
+habilidades = Array[ExtResource("2_g286u")]([ExtResource("2_rbcdt"), ExtResource("3_l2w78")])

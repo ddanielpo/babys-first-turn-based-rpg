@@ -49,6 +49,8 @@ func recuperar_vida(qnt: int):
     else:
         hp += qnt
 
+    hp_mudou.emit()
+
 func perder_ap(qnt: int) -> void:
     if ap + qnt < 0:
         ap = 0
@@ -56,12 +58,16 @@ func perder_ap(qnt: int) -> void:
     else:
         ap -= qnt
 
+    ap_mudou.emit()
+
 func recuperar_ap(qnt: int) -> void:
     if ap + qnt > stats.max_ap:
         ap = stats.max_ap
 
     else:
         ap += qnt
+
+    ap_mudou.emit()
 
 func aplicar_efeito_habilidade(habilidade: Habilidade, rolagem: int):
     if (
@@ -76,7 +82,6 @@ func aplicar_efeito_habilidade(habilidade: Habilidade, rolagem: int):
 
 func _tem_ap_suficiente(custo: int) -> bool:
     return ap >= custo
-
 
 func usar_habilidade(habilidade: Habilidade, alvos: Array[AtorAbstrato]) -> void:
     #TODO: PRINTAR MENSAGEM DE QUE NAO TEM AP SUFICIENTE NA UI

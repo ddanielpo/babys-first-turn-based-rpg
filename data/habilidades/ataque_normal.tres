@@ -5,9 +5,6 @@
 [resource]
 script = ExtResource("1_olbnb")
 nome = "Ataque Normal"
-custo = null
-elemento = null
-alvo = 1
-efeito = null
-atributo_chave = null
+alvo = 4
+efeito = Vector2i(1, 6)
 metadata/_custom_type_script = "uid://byf62u42ql1xt"
