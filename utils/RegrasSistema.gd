@@ -7,6 +7,6 @@ enum Elemento {
     GELO,
     ELETRICO,
     VENENO,
-    CURA,
+    VIDA,
     MORTE,
 }

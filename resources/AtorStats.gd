@@ -8,11 +8,17 @@ enum Atributo {
     VON,
 }
 
+enum Tipo {
+    HUMANOIDE,
+    MORTO_VIVO,
+}
+
 const HP_BASE: int = 10
 const AP_BASE: int = 5
 
 @export var nome_display: String
 @export var eh_aliado: bool
+@export var tipo: Tipo
 
 @export_custom(
     PROPERTY_HINT_NONE,
@@ -51,11 +57,12 @@ const AP_BASE: int = 5
 @export var vontade: int
 #endregion
 
-@export var fraquezas: Array[Habilidade.Elemento]
-@export var invulnerabilidades: Array[Habilidade.Elemento]
+@export var vulnerabilidades: Array[RegrasSistema.Elemento]
+@export var resistencias: Array[RegrasSistema.Elemento]
+@export var invulnerabilidades: Array[RegrasSistema.Elemento]
 
 @export var habilidades: Array[Habilidade]
-@export var inventario: Array[Item]
+@export var inventario: Array[ItemBase]
 
 
 func _update_max_hp():
