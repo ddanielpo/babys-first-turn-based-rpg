@@ -1,13 +1,14 @@
-@abstract class_name PersonagemAbstrato extends CharacterBody2D
+@abstract class_name AtorAbstrato extends CharacterBody2D
 
 signal hp_mudou
 signal ap_mudou
 signal foi_alvo_ataque
 
-@export var estatisticas: Personagem
+@export var estatisticas: AtorStats
 @export var hp: int
 @export var ap: int
 
+
 func sofrer_efeito_habilidade(habilidade: Habilidade, rolagem: int):
-    #FAZER ESSA FUNCAO
+    #TODO: FAZER ESSA FUNCAO
     pass
