@@ -14,6 +14,10 @@ config/name="babys-first-turn-based-rpg"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Sinais="*uid://b6p22ccvqpivg"
+
 [display]
 
 window/stretch/mode="canvas_items"
