@@ -14,4 +14,4 @@ enum Tipo {
 @export var eh_stackavel: bool
 #@export_custom(PROPERTY_HINT_TYPE_STRING, "= a 1 se eh_stackavel = false")
 @export var stack_maxima: int
-@export var tipo: Tipo #talvez adicionar um export de classe aqui
+@export var tipo: Tipo #	talvez adicionar um export de classe aqui
