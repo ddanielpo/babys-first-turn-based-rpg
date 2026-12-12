@@ -19,21 +19,22 @@ enum Alvo {
 
 func _determinar_bonus(dono: AtorBase) -> int:
 	@warning_ignore_start("integer_division")
-	match (atributo_chave):		
+	match (atributo_chave):
 		AtorStats.Atributo.FOR:
-			return dono.stats.forca / 10
+			return dono.stats.forca / AtorStats.DIVISOR_ATRIBUTO
 		AtorStats.Atributo.DES:
-			return dono.stats.destreza / 10
+			return dono.stats.destreza / AtorStats.DIVISOR_ATRIBUTO
 		AtorStats.Atributo.INT:
-			return dono.stats.inteligencia / 10
+			return dono.stats.inteligencia / AtorStats.DIVISOR_ATRIBUTO
 		AtorStats.Atributo.VON:
-			return dono.stats.vontade / 10
+			return dono.stats.vontade / AtorStats.DIVISOR_ATRIBUTO
 		_:
 			push_error("atributo invalido: %s" % atributo_chave)
 			return 0
 	@warning_ignore_restore("integer_division")
 
-func calcular_efeito(dono: AtorBase) -> void:
-	var bonus : int = _determinar_bonus(dono)
 
-	return Dados.new(efeito.quantidade, efeito.faces, bonus)
+func calcular_efeito(dono: AtorBase) -> ResultadoRolagem:
+	var bonus: int = _determinar_bonus(dono)
+
+	return Dados.new(efeito.quantidade, efeito.faces, bonus).rolar()
