@@ -1,10 +1,24 @@
 [gd_resource type="Resource" script_class="Habilidade" format=3 uid="uid://cduv2mmci7a1o"]
 
+[ext_resource type="Script" uid="uid://b18vlv7c11ly8" path="res://combate/efeitos/Efeito.gd" id="1_2bgg2"]
 [ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="1_olbnb"]
+[ext_resource type="Script" uid="uid://5ju1dvxoemx4" path="res://resources/Dados.gd" id="1_vr5ku"]
+[ext_resource type="Script" uid="uid://bi06rummqawfw" path="res://combate/efeitos/EfeitoDano.gd" id="2_7w7as"]
+
+[sub_resource type="Resource" id="Resource_e70ju"]
+script = ExtResource("2_7w7as")
+metadata/_custom_type_script = "uid://bi06rummqawfw"
+
+[sub_resource type="Resource" id="Resource_hqwu2"]
+script = ExtResource("1_vr5ku")
+quantidade = 1
+faces = 6
+metadata/_custom_type_script = "uid://5ju1dvxoemx4"
 
 [resource]
 script = ExtResource("1_olbnb")
 nome = "Ataque Normal"
 alvo = 4
-efeito = Vector2i(1, 6)
+efeitos = Array[ExtResource("1_2bgg2")]([SubResource("Resource_e70ju")])
+rolagem = SubResource("Resource_hqwu2")
 metadata/_custom_type_script = "uid://byf62u42ql1xt"

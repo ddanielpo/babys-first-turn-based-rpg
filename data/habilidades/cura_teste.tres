@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Habilidade" format=3 uid="uid://cutqpjcpep1aa"]
+
+[ext_resource type="Script" uid="uid://b18vlv7c11ly8" path="res://combate/efeitos/Efeito.gd" id="1_wf5dn"]
+[ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="2_0esym"]
+[ext_resource type="Script" uid="uid://rkbd1ewdqk8t" path="res://combate/efeitos/EfeitoCura.gd" id="2_k0ui8"]
+[ext_resource type="Script" uid="uid://5ju1dvxoemx4" path="res://resources/Dados.gd" id="3_xymoq"]
+
+[sub_resource type="Resource" id="Resource_k0ui8"]
+script = ExtResource("2_k0ui8")
+metadata/_custom_type_script = "uid://rkbd1ewdqk8t"
+
+[sub_resource type="Resource" id="Resource_xymoq"]
+script = ExtResource("3_xymoq")
+quantidade = 1
+faces = 6
+metadata/_custom_type_script = "uid://5ju1dvxoemx4"
+
+[resource]
+script = ExtResource("2_0esym")
+nome = "Cura Teste"
+elemento = 5
+alvo = 4
+efeitos = Array[ExtResource("1_wf5dn")]([SubResource("Resource_k0ui8")])
+rolagem = SubResource("Resource_xymoq")
+atributo_chave = 3
+metadata/_custom_type_script = "uid://byf62u42ql1xt"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AtorStats" format=3 uid="uid://mdyxhnsqrri2"]
+
+[ext_resource type="Script" uid="uid://byf62u42ql1xt" path="res://resources/Habilidade.gd" id="1_04kff"]
+[ext_resource type="Script" uid="uid://cgxy6oknfaemi" path="res://resources/AfinidadesBase.gd" id="1_dysq8"]
+[ext_resource type="Script" uid="uid://dp05h8uahpdix" path="res://resources/Item/ItemBase.gd" id="2_dysq8"]
+[ext_resource type="Resource" uid="uid://cutqpjcpep1aa" path="res://data/habilidades/cura_teste.tres" id="3_0oi7y"]
+[ext_resource type="Script" uid="uid://dwrwmdsa11irj" path="res://resources/AtorStats.gd" id="3_f8td7"]
+
+[sub_resource type="Resource" id="Resource_0oi7y"]
+script = ExtResource("1_dysq8")
+
+[resource]
+script = ExtResource("3_f8td7")
+nome_display = "Guarda"
+max_hp = 16
+max_ap = 10
+iniciativa = 5
+forca = 60
+destreza = 50
+inteligencia = 50
+vontade = 40
+afinidades_base = SubResource("Resource_0oi7y")
+habilidades = Array[ExtResource("1_04kff")]([ExtResource("3_0oi7y")])
+metadata/_custom_type_script = "uid://dwrwmdsa11irj"
