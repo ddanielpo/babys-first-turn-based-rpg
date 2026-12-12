@@ -14,7 +14,7 @@ func _init(quantidade: int = 0, faces: int = 0, bonus: int = 0):
 
 func rolar() -> ResultadoRolagem:
 	var resultados: Array[int]
-	var notacao: String = get_notacao_sem_bonus()
+	var notacao: String = get_notacao_com_bonus()
 
 	for _dado in range(quantidade):
 		var resultado_temp: int = randi_range(1, faces)
