@@ -1,6 +1,5 @@
 class_name AtorBase extends RefCounted
 
-signal morreu
 signal foi_alvo_ataque
 signal vulneravel
 signal resistente
@@ -12,36 +11,37 @@ signal usou_habilidade(habilidade: Habilidade)
 var hp: RecursoComponente
 var ap: RecursoComponente
 
+var afinidades: AfinidadesComponente
+
+
 func _init(stats_init: AtorStats):
 	stats = stats_init
 	hp = RecursoComponente.new(stats.max_hp)
 	ap = RecursoComponente.new(stats.max_ap)
+	afinidades.afinidades = stats.afinidades_base
+
 
 func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
-	var vulnerabilidades: Array[RegrasSistema.Elemento] = self.stats.vulnerabilidades
-	var resistencias: Array[RegrasSistema.Elemento] = self.stats.resistencias
-	var invulnerabilidades: Array[RegrasSistema.Elemento] = self.stats.invulnerabilidades
+	var reacao := afinidades.reacao_a_elemento(elemento)
 
 	foi_alvo_ataque.emit()
 
- 	#region CHECANDO VULNERABILIDADE, RESISTENCIA E INVULNERABILIDADE
-	if elemento in stats.invulnerabilidades:
-		invulneravel.emit()
-		return
+	match (reacao):
+		AfinidadesBase.Reacao.INVULNERAVEL:
+			invulneravel.emit()
+			return
+		AfinidadesBase.Reacao.RESISTENTE:
+			resistente.emit()
+			dano /= 2
+		AfinidadesBase.Reacao.VULNERAVEL:
+			vulneravel.emit()
+			dano *= 2
 
-	if elemento in stats.vulnerabilidades:
-		dano *= 2
-		vulneravel.emit()
-
-	elif elemento in stats.resistencias:
-		dano /= 2
-		resistente.emit()
-	#endregion
 	hp.atual -= dano
 
 
 func recuperar_vida(qnt: int):
-	hp.atual += qnt	
+	hp.atual += qnt
 
 
 func mudar_ap(qnt: int):
@@ -60,7 +60,7 @@ func aplicar_efeito_habilidade(habilidade: Habilidade, rolagem: int):
 
 
 func _tem_ap_suficiente(custo: int) -> bool:
-	return ap >= custo
+	return ap.atual >= custo
 
 
 func usar_habilidade(habilidade: Habilidade, alvos: Array[AtorBase]) -> void:
