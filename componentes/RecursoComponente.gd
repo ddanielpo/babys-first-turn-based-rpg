@@ -3,13 +3,13 @@
 
 class_name RecursoComponente extends RefCounted
 
-signal mudou(qnt: int)
+signal mudou(atual: int, max: int)
 
 var maximo: int
 var atual: int:
 	set(valor): 
 		atual = clampi(valor, 0, maximo)
-		mudou.emit(valor)
+		mudou.emit(atual, maximo)
 
 func _init(maximo_inicial: int) -> void:
 	maximo = maximo_inicial
