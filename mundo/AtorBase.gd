@@ -1,13 +1,12 @@
 class_name AtorBase extends RefCounted
 
+signal morreu
 signal foi_alvo_ataque
-signal vulneravel
-signal resistente
-signal invulneravel
+signal reagiu_a_elemento(elemento: RegrasSistema.Elemento, reacao: AfinidadesBase.Reacao)
 signal usou_habilidade(habilidade: Habilidade)
+signal nao_pode_usar_habilidade(habilidade)
 
-@export var stats: AtorStats
-#TEM QUE INICIALIZAR HP E AP QUANDO INSTANCIAR
+var stats: AtorStats
 var hp: RecursoComponente
 var ap: RecursoComponente
 
@@ -18,7 +17,7 @@ func _init(stats_init: AtorStats):
 	stats = stats_init
 	hp = RecursoComponente.new(stats.max_hp)
 	ap = RecursoComponente.new(stats.max_ap)
-	afinidades.afinidades = stats.afinidades_base
+	afinidades = AfinidadesComponente.new(stats.afinidades_base)
 
 
 func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
@@ -28,16 +27,18 @@ func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
 
 	match (reacao):
 		AfinidadesBase.Reacao.INVULNERAVEL:
-			invulneravel.emit()
+			reagiu_a_elemento.emit(elemento, AfinidadesBase.Reacao.INVULNERAVEL)
 			return
 		AfinidadesBase.Reacao.RESISTENTE:
-			resistente.emit()
+			reagiu_a_elemento.emit(elemento, AfinidadesBase.Reacao.RESISTENTE)
 			dano /= 2
 		AfinidadesBase.Reacao.VULNERAVEL:
-			vulneravel.emit()
+			reagiu_a_elemento.emit(elemento, AfinidadesBase.Reacao.VULNERAVEL)
 			dano *= 2
 
 	hp.atual -= dano
+	if hp.atual == 0:
+		morreu.emit()
 
 
 func recuperar_vida(qnt: int):
@@ -59,20 +60,16 @@ func aplicar_efeito_habilidade(habilidade: Habilidade, rolagem: int):
 		tomar_dano(rolagem, habilidade.elemento)
 
 
-func _tem_ap_suficiente(custo: int) -> bool:
-	return ap.atual >= custo
+func pode_usar_habilidade(habilidade: Habilidade) -> bool:
+	return ap.atual >= habilidade.custo
 
 
 func usar_habilidade(habilidade: Habilidade, alvos: Array[AtorBase]) -> void:
 	#TODO: PRINTAR MENSAGEM DE QUE NAO TEM AP SUFICIENTE NA UI
-	if not _tem_ap_suficiente(habilidade.custo):
-		print(
-			"%s não possui AP suficiente para usar %s."
-			% [stats.nome_display, habilidade.nome]
-		)
+	if not pode_usar_habilidade(habilidade):
+		nao_pode_usar_habilidade.emit(habilidade)
 		return
 
-	#isso vai disparar mesmo se o dono nao conseguir usar a habilidade
 	usou_habilidade.emit(habilidade)
 
 	habilidade.aplicar_efeito(self, alvos)
