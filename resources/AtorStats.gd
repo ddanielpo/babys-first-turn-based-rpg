@@ -65,17 +65,17 @@ const AP_BASE: int = 5
 
 func _update_max_hp():
 	@warning_ignore("integer_division")
-	max_hp = forca / 10 + HP_BASE
+	max_hp = forca / DIVISOR_ATRIBUTO + HP_BASE
 	notify_property_list_changed()
 
 
 func _update_max_ap():
 	@warning_ignore("integer_division")
-	max_ap = inteligencia / 10 + AP_BASE
+	max_ap = inteligencia / DIVISOR_ATRIBUTO + AP_BASE
 	notify_property_list_changed()
 
 
 func _update_iniciativa():
 	@warning_ignore("integer_division")
-	iniciativa = destreza / 10
+	iniciativa = destreza / DIVISOR_ATRIBUTO
 	notify_property_list_changed()
