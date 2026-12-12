@@ -17,7 +17,6 @@ const HP_BASE: int = 10
 const AP_BASE: int = 5
 
 @export var nome_display: String
-@export var eh_aliado: bool
 @export var tipo: Tipo
 
 @export_custom(
