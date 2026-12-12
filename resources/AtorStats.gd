@@ -79,3 +79,9 @@ func _update_iniciativa():
 	@warning_ignore("integer_division")
 	iniciativa = destreza / DIVISOR_ATRIBUTO
 	notify_property_list_changed()
+
+
+func print_info() -> void:
+	for prop in self.get_property_list():
+		if prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			print(prop.name, ": ", self.get(prop.name))
