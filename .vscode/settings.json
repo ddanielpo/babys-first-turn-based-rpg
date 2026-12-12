@@ -1,3 +1,12 @@
 {
-  "godotTools.editorPath.godot4": "c:\\Users\\danid\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64.exe"
+  "godotTools.editorPath.godot4": "c:\\Users\\danid\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64.exe",
+  "editor.tabSize": 8,
+  "editor.insertSpaces": false,
+  "editor.detectIndentation": false,
+  "godotFormatter.useSpaces": false,
+"godotFormatter.indentSize": 8,
+"[gdscript]": {
+	"editor.tabSize": 8,
+	"editor.detectIndentation": false
+}
 }
