@@ -1,6 +1,8 @@
 @tool
 class_name AtorStats extends Resource
 
+const DIVISOR_ATRIBUTO := 10 #divisor pelo qual sera calculado o bonus de atributo
+
 enum Atributo {
     FOR = 0,
     DES = 1,
