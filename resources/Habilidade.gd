@@ -13,7 +13,8 @@ enum Alvo {
 @export var custo: int
 @export var elemento: RegrasSistema.Elemento
 @export var alvo: Alvo
-@export var efeito: Dados
+@export var efeitos: Array[Efeito]
+@export var rolagem: Dados
 @export var atributo_chave: AtorStats.Atributo
 
 
@@ -34,7 +35,7 @@ func _determinar_bonus(dono: AtorBase) -> int:
 	@warning_ignore_restore("integer_division")
 
 
-func calcular_efeito(dono: AtorBase) -> ResultadoRolagem:
+func calcular_rolagem(dono: AtorBase) -> ResultadoRolagem:
 	var bonus: int = _determinar_bonus(dono)
 
-	return Dados.new(efeito.quantidade, efeito.faces, bonus).rolar()
+	return Dados.new(rolagem.quantidade, rolagem.faces, bonus).rolar()
