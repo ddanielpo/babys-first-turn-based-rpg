@@ -1,7 +1,5 @@
-@abstract class_name AtorBase extends RefCounted
+class_name AtorBase extends RefCounted
 
-signal hp_mudou
-signal ap_mudou
 signal morreu
 signal foi_alvo_ataque
 signal vulneravel
@@ -11,9 +9,13 @@ signal usou_habilidade(habilidade: Habilidade)
 
 @export var stats: AtorStats
 #TEM QUE INICIALIZAR HP E AP QUANDO INSTANCIAR
-var hp: int = stats.max_hp
-var ap: int = stats.max_ap
+var hp: RecursoComponente
+var ap: RecursoComponente
 
+func _init(stats_init: AtorStats):
+	stats = stats_init
+	hp = RecursoComponente.new(stats.max_hp)
+	ap = RecursoComponente.new(stats.max_ap)
 
 func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
 	var vulnerabilidades: Array[RegrasSistema.Elemento] = self.stats.vulnerabilidades
@@ -22,7 +24,7 @@ func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
 
 	foi_alvo_ataque.emit()
 
-	#region CHECANDO VULNERABILIDADE, RESISTENCIA E INVULNERABILIDADE
+ 	#region CHECANDO VULNERABILIDADE, RESISTENCIA E INVULNERABILIDADE
 	if elemento in stats.invulnerabilidades:
 		invulneravel.emit()
 		return
@@ -35,46 +37,15 @@ func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
 		dano /= 2
 		resistente.emit()
 	#endregion
-	if hp - dano < 0:
-		hp = 0
-	else:
-		hp -= dano
-
-	if hp == 0:
-		morreu.emit()
-
-	hp_mudou.emit()
+	hp.atual -= dano
 
 
 func recuperar_vida(qnt: int):
-	var max_hp = self.stats.max_hp
-
-	if hp + qnt > max_hp:
-		hp = max_hp
-	else:
-		hp += qnt
-
-	hp_mudou.emit()
+	hp.atual += qnt	
 
 
-func perder_ap(qnt: int) -> void:
-	if ap - qnt < 0:
-		ap = 0
-
-	else:
-		ap -= qnt
-
-	ap_mudou.emit()
-
-
-func recuperar_ap(qnt: int) -> void:
-	if ap + qnt > stats.max_ap:
-		ap = stats.max_ap
-
-	else:
-		ap += qnt
-
-	ap_mudou.emit()
+func mudar_ap(qnt: int):
+	ap.atual += qnt
 
 
 func aplicar_efeito_habilidade(habilidade: Habilidade, rolagem: int):
