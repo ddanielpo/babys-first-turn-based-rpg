@@ -5,12 +5,17 @@ signal foi_alvo_ataque
 signal reagiu_a_elemento(elemento: RegrasSistema.Elemento, reacao: AfinidadesBase.Reacao)
 signal usou_habilidade(habilidade: Habilidade)
 signal nao_pode_usar_habilidade(habilidade)
+signal mudou_fila(antes: FilaComponente.Posicao, agora: FilaComponente.Posicao)
 
 var stats: AtorStats
 var nome: String
 var hp: RecursoComponente
 var ap: RecursoComponente
-
+var forca: AtributoComponente
+var destreza: AtributoComponente
+var inteligencia: AtributoComponente
+var vontade: AtributoComponente
+var posicao: FilaComponente
 var afinidades: AfinidadesComponente
 
 
@@ -19,7 +24,14 @@ func _init(stats_init: AtorStats):
 	nome = stats.nome_display
 	hp = RecursoComponente.new(stats.max_hp)
 	ap = RecursoComponente.new(stats.max_ap)
+
+	forca = AtributoComponente.new("Força", stats.forca_inicial)
+	destreza = AtributoComponente.new("Destreza", stats.destreza_inicial)
+	inteligencia = AtributoComponente.new("Inteligência", stats.inteligencia_inicial)
+	vontade = AtributoComponente.new("Vontade", stats.vontade_inicial)
+
 	afinidades = AfinidadesComponente.new(stats.afinidades_base)
+	posicao = FilaComponente.new(stats.posicao_padrao)
 
 
 func tomar_dano(dano: int, elemento: RegrasSistema.Elemento):
@@ -63,7 +75,6 @@ func mudar_ap(qnt: int):
 
 func pode_usar_habilidade(habilidade: Habilidade) -> bool:
 	return ap.atual >= habilidade.custo
-
 
 # func usar_habilidade(habilidade: Habilidade, alvos: Array[AtorBase]) -> void:
 # 	#TODO: PRINTAR MENSAGEM DE QUE NAO TEM AP SUFICIENTE NA UI
