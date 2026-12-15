@@ -10,3 +10,5 @@ enum Elemento {
     VIDA = 5,
     MORTE = 6,
 }
+
+const DIVISOR_ATRIBUTO := 10 #divisor pelo qual sera calculado o bonus de atributo
