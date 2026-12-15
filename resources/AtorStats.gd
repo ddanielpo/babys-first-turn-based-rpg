@@ -1,8 +1,6 @@
 @tool
 class_name AtorStats extends Resource
 
-const DIVISOR_ATRIBUTO := 10 #divisor pelo qual sera calculado o bonus de atributo
-
 enum Atributo {
 	FOR = 0,
 	DES = 1,
@@ -40,24 +38,25 @@ const AP_BASE: int = 5
 ) var iniciativa: int #valor adicionado a uma jogado de 1d10
 
 #region ATRIBUTOS
-@export var forca: int:
+@export var forca_inicial: int:
 	set(value):
-		forca = value
+		forca_inicial = value
 		_update_max_hp()
 
-@export var destreza: int:
+@export var destreza_inicial: int:
 	set(value):
-		destreza = value
+		destreza_inicial = value
 		_update_iniciativa()
 
-@export var inteligencia: int:
+@export var inteligencia_inicial: int:
 	set(value):
-		inteligencia = value
+		inteligencia_inicial = value
 		_update_max_ap()
 
-@export var vontade: int
+@export var vontade_inicial: int
 #endregion
 
+@export var posicao_padrao: FilaComponente.Posicao
 @export var afinidades_base: AfinidadesBase
 @export var habilidades: Array[Habilidade]
 @export var inventario: Array[ItemBase]
@@ -65,19 +64,19 @@ const AP_BASE: int = 5
 
 func _update_max_hp():
 	@warning_ignore("integer_division")
-	max_hp = forca / DIVISOR_ATRIBUTO + HP_BASE
+	max_hp = forca_inicial / AtributoComponente.get_bonus(forca_inicial) + HP_BASE
 	notify_property_list_changed()
 
 
 func _update_max_ap():
 	@warning_ignore("integer_division")
-	max_ap = inteligencia / DIVISOR_ATRIBUTO + AP_BASE
+	max_ap = inteligencia_inicial / AtributoComponente.get_bonus(inteligencia_inicial) + AP_BASE
 	notify_property_list_changed()
 
 
 func _update_iniciativa():
 	@warning_ignore("integer_division")
-	iniciativa = destreza / DIVISOR_ATRIBUTO
+	iniciativa = destreza_inicial / AtributoComponente.get_bonus(destreza_inicial)
 	notify_property_list_changed()
 
 
